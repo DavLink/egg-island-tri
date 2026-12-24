@@ -10,6 +10,9 @@
 # Enhancement "start with the most lives": new game / continue sets lives $0394 (LDA #$03 at bank A $A0CF) -> 99 (BCD)
 optimm A A0CF opt_max_lives ? 0x99 : 0x03
 
+# enhancement "back to the title with Start": end of the credits (ending substate $12, bank A $A9E5) -> the game's RESET code
+optjump A A9E5 ws_EndingStart
+
 optjump F E8C4 ws_DrawObject                     # sprite builder: record objects, in widescreen skip the ones far outside
 
 # the CHR bank R4 each object was made for
@@ -19,6 +22,8 @@ wshook E D9A7 ws_BankChange                      # change list: also after the l
 
 # camera follow in zones that only scroll right: further on, 160 of 384 pixels (LDA #$60)
 imm    D A36D ws_follow_x(n)
+# walking left where the camera only scrolls right: at the end of a level the view stops before the camera does
+wshook D A3E0 ws_LeftEdge
 
 # finish line of a level: by the player's place on the last screen, not by his screen X
 wshook E CBF0 ws_FinishX
@@ -44,6 +49,9 @@ wsjump D B699 ws_Weapon5
 # scripts that wait until the object is off screen
 wsjump C A3E1 ws_WaitOffLeft
 wsjump C AB15 ws_WaitOff
+
+# spawn helper ($B360) with all 12 slots busy: the game would hang, try again next frame
+wsjump C B365 ws_SpawnFull
 
 # distance and direction between two objects ($C015 -> $D32B): its table covers 256 px
 wshook E D35D ws_Distance

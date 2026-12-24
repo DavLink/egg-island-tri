@@ -112,6 +112,7 @@ extern int apu_frozen;                       /* 1 while the overclock lines run 
 /* ---- widescreen (widescreen.c, ws_hooks.c) ---- */
 extern int ws_spawn_extra;                   /* not 0 = widescreen on: the game patches apply */
 extern int opt_max_lives;                    /* enhancement: new game and continue start with 99 lives */
+extern int opt_title_after_ending;           /* enhancement: Start on the last screen of the ending -> title */
 extern int ws_check;                         /* 1 = collect self-check statistics */
 int  ws_view(const uint8_t *ram, int cam, int *left, int *right);   /* extra pixels on each side; 0 = none here */
 int  ws_ext_left(NES *n);                    /* the same for the live camera, 0 with widescreen off */
@@ -125,6 +126,7 @@ extern int ws_fix_sprites;                   /* the same without widescreen, whe
 extern long ws_sprites_fixed[0x60];          /* per zone: sprite lines drawn from another bank than the PPU's (ws_check) */
 extern int ws_oam_r4[64];                    /* per sprite: the CHR bank to use for $1800-$1BFF, -1 = the PPU's */
 void ws_sprite_banks(NES *n);                /* before the first line of a frame: fills that table */
+int  ws_far_outside(int x);                  /* object too far outside the NES picture to be built into the OAM */
 int  ws_bank_at(NES *n, int world_x);        /* R4 for an object that appears there */
 void ws_render_objects(NES *n, uint32_t *out);        /* objects outside 0..255 */
 /* front ends: turn widescreen on/off (view, spawn distance, overclock, no sprite limit while on; turning it off

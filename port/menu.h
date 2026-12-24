@@ -23,6 +23,7 @@ typedef struct {
     int last_wide;      /* 1 or 2: the format the widescreen hotkey turns on */
     int world_map;      /* the island maps as one world, Start looks around (worldmap.c) */
     int max_lives;      /* new game and continue start with 99 lives (opt_max_lives) */
+    int title_after_ending; /* Start on the last screen of the ending goes back to the title (opt_title_after_ending) */
 } Settings;
 
 #define MENU_BTN_COUNT 8   /* NES buttons in $4016 order: A B Select Start Up Down Left Right */

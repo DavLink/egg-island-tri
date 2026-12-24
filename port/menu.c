@@ -196,7 +196,7 @@ static void hline(float x, float y, float w, uint32_t c) { fill_px(px_x(x), px_y
 
 /* ---- text: glyph atlases (GDI or stb_truetype) --------------------------------------------------------- */
 
-static const unsigned short extra_cp[] = { 0xD7, 0xB7, 0x2026, 0x2190, 0x2191, 0x2192, 0x2193, 0x203A, 0x2014,
+static const unsigned short extra_cp[] = { 0xD7, 0xB7, 0xA9, 0x2026, 0x2190, 0x2191, 0x2192, 0x2193, 0x203A, 0x2014,
                                            0xE1, 0xE9, 0xED, 0xF3, 0xFA, 0xF1, 0xFC, 0xC1, 0xC9, 0xCD, 0xD3, 0xDA,
                                            0xD1, 0xDC, 0xBF, 0xA1 };   /* Spanish */
 #define NASCII 95                                    /* ' ' .. '~' */
@@ -451,6 +451,9 @@ static const char *const tr_es[][2] = {
     { "Start with 99 lives", "Empezar con 99 vidas" },
     { "On a new game and after a game over.", "Al empezar una partida y tras un game over." },
     { "Difficulty", "Dificultad" },
+    { "Ending", "Final" },
+    { "Back to the title with Start", "Volver al título con Start" },
+    { "On the last screen of the credits, where the game used to stay for good.", "En la última pantalla de los créditos, donde el juego se quedaba para siempre." },
     { "Infinite energy", "Energ\xC3\xAD" "a infinita" },
     { "time bars don't drain", "la barra de tiempo no baja" },
     { "Infinite lives", "Vidas infinitas" },
@@ -553,8 +556,8 @@ static const char *const tr_es2[][2] = {
     { "The NES shows only 8 sprites per line and makes the rest flicker. This draws them all. Its hotkey switches it while playing. Widescreen always uses it.", "La NES solo muestra 8 sprites por l\xC3\xAD" "nea y hace parpadear el resto. Esto los dibuja todos. Su atajo lo cambia durante el juego. El modo widescreen siempre lo usa." },
     { "A PC port of Adventure Island 3 by DavLink.", "Un port para PC de Adventure Island 3, por DavLink." },
     { "Adventure Island 3 was made by Hudson Soft in 1992. Egg Island Tri contains no game code or data: it plays your own copy of the ROM.", "Adventure Island 3 lo hizo Hudson Soft en 1992. Egg Island Tri no contiene c\xC3\xB3" "digo ni datos del juego: usa tu propia copia de la ROM." },
-    { "Copyright Â© 2026 DavLink. Egg Island Tri is free software under the GPL-3.0 license. It uses SDL2 (zlib license).", "Copyright Â© 2026 DavLink. Egg Island Tri es software libre bajo la licencia GPL-3.0. Usa SDL2 (licencia zlib)." },
-    { "Copyright Â© 2026 DavLink. Egg Island Tri is free software under the GPL-3.0 license. It uses SDL2 (zlib license) and the Noto Sans and DejaVu Sans fonts.", "Copyright Â© 2026 DavLink. Egg Island Tri es software libre bajo la licencia GPL-3.0. Usa SDL2 (licencia zlib) y las fuentes Noto Sans y DejaVu Sans." },
+    { "Copyright © 2026 DavLink. Egg Island Tri is free software under the GPL-3.0 license. It uses SDL2 (zlib license).", "Copyright © 2026 DavLink. Egg Island Tri es software libre bajo la licencia GPL-3.0. Usa SDL2 (licencia zlib)." },
+    { "Copyright © 2026 DavLink. Egg Island Tri is free software under the GPL-3.0 license. It uses SDL2 (zlib license) and the Noto Sans and DejaVu Sans fonts.", "Copyright © 2026 DavLink. Egg Island Tri es software libre bajo la licencia GPL-3.0. Usa SDL2 (licencia zlib) y las fuentes Noto Sans y DejaVu Sans." },
     { "Also by DavLink", "TambiÃ©" "n de DavLink" },
     { "Egg Island: the PC port of Adventure Island II, with widescreen and the same launcher.", "Egg Island: el port para PC de Adventure Island II, con widescreen y el mismo launcher." },
     { "The NES shows only 8 sprites per line and makes the rest flicker. This draws them all.", "La NES solo muestra 8 sprites por l\xC3\xAD" "nea y hace parpadear el resto. Esto los dibuja todos." },
@@ -1564,6 +1567,10 @@ static MenuAction tab_enhancements(MenuModel *m) {
     tip("On a new game and after a game over.");
     ch |= toggle_row(&y, "Start with 99 lives", NULL, &s->max_lives, 1, 0);
     card_end(&y);
+    card_begin(&y, "Ending");
+    tip("On the last screen of the credits, where the game used to stay for good.");
+    ch |= toggle_row(&y, "Back to the title with Start", NULL, &s->title_after_ending, 1, 0);
+    card_end(&y);
     return ch ? MA_SETTINGS : MA_NONE;
 }
 
@@ -1611,9 +1618,9 @@ static MenuAction tab_about(MenuModel *m) {
                    "no game code or data: it plays your own copy of the ROM.", 21) + 14;
     section(&y, "Software");
 #ifdef EGG_FONTS
-    y += paragraph(CX, y, CW, 13, C_BODY, "Copyright Â© 2026 DavLink. Egg Island Tri is free software under the GPL-3.0 license. It uses SDL2 (zlib license) and the Noto Sans and DejaVu Sans fonts.", 21) + 14;
+    y += paragraph(CX, y, CW, 13, C_BODY, "Copyright © 2026 DavLink. Egg Island Tri is free software under the GPL-3.0 license. It uses SDL2 (zlib license) and the Noto Sans and DejaVu Sans fonts.", 21) + 14;
 #else
-    y += paragraph(CX, y, CW, 13, C_BODY, "Copyright Â© 2026 DavLink. Egg Island Tri is free software under the GPL-3.0 license. It uses SDL2 (zlib license).", 21) + 14;
+    y += paragraph(CX, y, CW, 13, C_BODY, "Copyright © 2026 DavLink. Egg Island Tri is free software under the GPL-3.0 license. It uses SDL2 (zlib license).", 21) + 14;
 #endif
     section(&y, "Also by DavLink");
     y += paragraph(CX, y, CW, 13, C_BODY, "Egg Island: the PC port of Adventure Island II, with widescreen and the same launcher.", 21) + 6;

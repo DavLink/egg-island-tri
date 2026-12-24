@@ -30,6 +30,7 @@ extern const uint32_t nes_palette_rgb[64];
 #define HUD_LAST  12
 
 int opt_max_lives;
+int opt_title_after_ending;
 int ws_spawn_extra;                   /* 0 = original game: every widescreen patch is off */
 int ws_check;
 int ws_fix_edges;                     /* ws_fix_line is on */
@@ -129,7 +130,14 @@ static void begin_frame(NES *n) {
     else if (mode != 0x0A) title = 0;
     /* the snapshot was taken at the start of the NMI that set this frame's scroll from that very camera */
     int live = level_on_screen(n, n->ws_snap);
-    if (live) memcpy(level_zp, n->ws_snap, sizeof level_zp);
+    if (live) {
+        /* in the fade ($0A) out of a level the game already has the next zone in $D2 (a boss room: no extra columns)
+         * while its map (bank $C8, size $8E/$8F) is still the old one, on screen: keep the zone of that one */
+        uint8_t z = level_zp[0xD2];
+        int same_map = level_zp[0xC8] == n->ws_snap[0xC8] && level_zp[0x8E] == n->ws_snap[0x8E] && level_zp[0x8F] == n->ws_snap[0x8F];
+        memcpy(level_zp, n->ws_snap, sizeof level_zp);
+        if (n->ws_snap[0x70] == 0x0A && same_map) level_zp[0xD2] = z;
+    }
     /* leaving a level the game switches to the next one before fading out: the old one is still on screen */
     int ok = (n->ppumask & 0x08) && (live || level_on_screen(n, level_zp));
     int cam = word(R, 0xB2), dx = wrap(n->line_scroll_x[0] - cam, 512);
@@ -359,7 +367,8 @@ void ws_sprite_banks(NES *n) {
     for (int s = 0; s < 16; s++) {
         const struct WsObj *o = &n->ws_obj_shown[s];
         int bank, r4 = o->drawn ? object_bank(n, o) : -1;
-        if (r4 < 0) continue;
+        /* one the builder skipped (ws_DrawObject) took no OAM entries: its first one belongs to the next object built */
+        if (r4 < 0 || ws_far_outside(o->x)) continue;
         int p = metasprite(n, o, &bank), count = rom(n, bank, p);
         for (int i = o->drawn; i < o->drawn + count && i < 64; i++) ws_oam_r4[i] = r4;
     }
@@ -377,7 +386,13 @@ void ws_enable(NES *n, uint32_t *buf, int extra) {
     if (on) {
         n->opt_no_sprite_limit = 1;                            /* flicker would cut objects at the picture's edge */
         memcpy(n->ws_snap, n->ram, sizeof n->ws_snap);
-        memset(n->ws_obj_shown, 0, sizeof n->ws_obj_shown);
-        memset(n->ws_obj_build, 0, sizeof n->ws_obj_build);
+        /* keep the bank each live object was made for: ws_Spawned records it in both modes, and without it an object
+         * would take R4's graphics, those of the next part of the zone once the game changes R4 (the turtle's for an urchin) */
+        for (int i = 0; i < 16; i++) {
+            uint8_t r4 = n->ram[0x5E0 + i] ? n->ws_obj_build[i].r4 : 0;
+            memset(&n->ws_obj_build[i], 0, sizeof n->ws_obj_build[i]);
+            n->ws_obj_build[i].r4 = r4;
+            n->ws_obj_shown[i] = n->ws_obj_build[i];
+        }
     }
 }

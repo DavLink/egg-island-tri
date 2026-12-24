@@ -2,6 +2,10 @@
 
 Egg Island Tri, the PC port of Adventure Island 3 (NES). Newest first.
 
+## Unreleased
+
+- **Back to the title with Start:** a new option in the Enhancements tab, under Ending (off by default, saved as `title_after_ending=0` or `1`). On the final screen of the ending ("PRESENTED BY HUDSON SOFT"), where the game used to stay for good, Start goes back to the title, as if the console had been reset. SDL2 program only; works with both cores, with or without widescreen (`optjump A A9E5`; `TITLE_AFTER_ENDING=1` in the headless runners).
+
 ## 1.0.1 (2026-12-24)
 
 - **Widescreen fix:** going from the last area of an island to the boss, the wide picture turned into the narrow one before the level had faded out.

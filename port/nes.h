@@ -112,6 +112,7 @@ extern int apu_frozen;                       /* 1 while the overclock lines run 
 /* ---- widescreen (widescreen.c, ws_hooks.c) ---- */
 extern int ws_spawn_extra;                   /* not 0 = widescreen on: the game patches apply */
 extern int opt_max_lives;                    /* enhancement: new game and continue start with 99 lives */
+extern int opt_title_after_ending;           /* enhancement: Start on the last screen of the ending -> title */
 extern int ws_check;                         /* 1 = collect self-check statistics */
 int  ws_view(const uint8_t *ram, int cam, int *left, int *right);   /* extra pixels on each side; 0 = none here */
 int  ws_ext_left(NES *n);                    /* the same for the live camera, 0 with widescreen off */

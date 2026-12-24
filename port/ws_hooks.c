@@ -106,6 +106,12 @@ void ws_Distance(NES *n) {
     if (n->ram[0x01]) { n->ram[0x01] = 0; n->ram[0x00] = 0xFF; }
 }
 
+/* bank A $A9E5, last substate ($12) of the ending: the final screen, where the NES stays for good. With the option, Start (newly pressed,
+ * $65 bit 4) goes on at the game's own RESET code (bank F $E010), which sets up everything again: the title screen. */
+uint16_t ws_EndingStart(NES *n) {
+    return opt_title_after_ending && (n->ram[0x65] & 0x10) ? 0xE010 : 0;
+}
+
 /* bank C $B365, spawn helper ($B360) after the search for a free slot (bank F $F095) found none: the game returns with
  * X = $10 instead of the parent's slot ($50), so the script op that called it moves the script pointer of a slot that
  * does not exist and asks for the next instruction, which is the same spawn again: the game hangs. On the NES the 12

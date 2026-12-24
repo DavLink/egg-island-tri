@@ -30,6 +30,7 @@ extern const uint32_t nes_palette_rgb[64];
 #define HUD_LAST  12
 
 int opt_max_lives;
+int opt_title_after_ending;
 int ws_spawn_extra;                   /* 0 = original game: every widescreen patch is off */
 int ws_check;
 int ws_fix_edges;                     /* ws_fix_line is on */

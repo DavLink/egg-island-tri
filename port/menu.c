@@ -451,6 +451,9 @@ static const char *const tr_es[][2] = {
     { "Start with 99 lives", "Empezar con 99 vidas" },
     { "On a new game and after a game over.", "Al empezar una partida y tras un game over." },
     { "Difficulty", "Dificultad" },
+    { "Ending", "Final" },
+    { "Back to the title with Start", "Volver al título con Start" },
+    { "On the last screen of the credits, where the game used to stay for good.", "En la última pantalla de los créditos, donde el juego se quedaba para siempre." },
     { "Infinite energy", "Energ\xC3\xAD" "a infinita" },
     { "time bars don't drain", "la barra de tiempo no baja" },
     { "Infinite lives", "Vidas infinitas" },
@@ -1563,6 +1566,10 @@ static MenuAction tab_enhancements(MenuModel *m) {
     card_begin(&y, "Difficulty");
     tip("On a new game and after a game over.");
     ch |= toggle_row(&y, "Start with 99 lives", NULL, &s->max_lives, 1, 0);
+    card_end(&y);
+    card_begin(&y, "Ending");
+    tip("On the last screen of the credits, where the game used to stay for good.");
+    ch |= toggle_row(&y, "Back to the title with Start", NULL, &s->title_after_ending, 1, 0);
     card_end(&y);
     return ch ? MA_SETTINGS : MA_NONE;
 }

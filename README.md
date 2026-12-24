@@ -2,14 +2,11 @@
   <img src="port/assets/egg.png" height="64" alt="">&nbsp;&nbsp;<img src="port/assets/wordmark.png" height="52" alt="Egg Island Tri">
 </p>
 <p align="center">
-  <a href="https://github.com/DavLink/egg-island-tri/releases/latest"><img src="https://img.shields.io/github/v/release/DavLink/egg-island-tri?label=version&color=dcfce7&labelColor=166534" alt="Latest version"></a>
+  <a href="https://github.com/DavLink/egg-island-tri/releases/latest"><img src="https://img.shields.io/github/v/release/DavLink/egg-island-tri?label=version&color=dcfce7&labelColor=166534" alt="Latest version"></a><br>
+  ▶ <a href="https://youtu.be/mnk7VuBR3G4">Watch the trailer</a>
 </p>
 
 **A PC port of the NES game *Adventure Island 3*.** It plays exactly like the original and adds widescreen, a launcher with settings, save states, rewind, gamepad support and optional enhancements, such as the whole world map.
-
-<p align="center">
-  <a href="https://youtu.be/mnk7VuBR3G4"><img src="https://img.youtube.com/vi/mnk7VuBR3G4/maxresdefault.jpg" width="640" alt="Egg Island Tri trailer"></a>
-</p>
 
 > **No game data is included.** This repository and the downloads contain no ROM, graphics, music, levels or game code. You need your own legally obtained *Adventure Island 3* (NES, USA) ROM.
 

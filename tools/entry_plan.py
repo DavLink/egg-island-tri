@@ -1,3 +1,5 @@
+# Egg Island Tri - Copyright (C) 2026 DavLink
+# SPDX-License-Identifier: GPL-3.0-or-later
 """VERIFIED entry points for dis6502/recomp (see notes/subsystems/bank_layout.md)."""
 def entry_plan(banks):
     w = lambda b, base, a: banks[b][a - base] | banks[b][a - base + 1] << 8

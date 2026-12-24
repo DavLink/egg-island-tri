@@ -1,3 +1,5 @@
+/* Egg Island Tri - Copyright (C) 2026 DavLink
+ * SPDX-License-Identifier: GPL-3.0-or-later */
 /* headless: runs the game without a window, for tests and comparisons.
  *   headless ROM FRAMES OUT.ppm        (writes the final picture to OUT.ppm; use /dev/null if not needed)
  * Environment variables:

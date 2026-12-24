@@ -1,3 +1,5 @@
+/* Egg Island Tri - Copyright (C) 2026 DavLink
+ * SPDX-License-Identifier: GPL-3.0-or-later */
 /* Self-update from the GitHub releases of DavLink/egg-island-tri (see update.c).
  *
  * update_start() checks for a newer release on a background thread and stops there: nothing is downloaded until

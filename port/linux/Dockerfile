@@ -1,3 +1,5 @@
+# Egg Island Tri - Copyright (C) 2026 DavLink
+# SPDX-License-Identifier: GPL-3.0-or-later
 # Build environment of the Linux version (see ../build_linux.sh).
 # Ubuntu 18.04 has glibc 2.27, so the binary built here runs on any distro with glibc 2.27 or newer.
 # SDL2 is built from the official source release as a static library; its X11, Wayland, audio and gamepad

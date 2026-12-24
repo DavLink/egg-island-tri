@@ -1,3 +1,5 @@
+/* Egg Island Tri - Copyright (C) 2026 DavLink
+ * SPDX-License-Identifier: GPL-3.0-or-later */
 /* Egg Island Tri - the world map: the 8 island maps joined into one picture. An island's map is always shown as its part
  * of the world, and Start lets the camera move over the rest.
  * No SDL here: the front end passes the joypad through worldmap_input and shows worldmap_draw while worldmap_shown. */

@@ -1,3 +1,5 @@
+/* Egg Island Tri - Copyright (C) 2026 DavLink
+ * SPDX-License-Identifier: GPL-3.0-or-later */
 /* NES APU emulation for the port: 2 pulse, triangle, noise, 4-step/5-step frame sequencer, nonlinear mix. */
 #include "apu.h"
 #include <string.h>

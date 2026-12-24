@@ -1,3 +1,5 @@
+/* Egg Island Tri - Copyright (C) 2026 DavLink
+ * SPDX-License-Identifier: GPL-3.0-or-later */
 /* Linux: "Add icon to desktop" in the launcher (desktop_icon.c). */
 #ifndef DESKTOP_ICON_H
 #define DESKTOP_ICON_H

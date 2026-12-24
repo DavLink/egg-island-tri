@@ -87,5 +87,6 @@ Egg Island Tri is an unofficial fan project. It is not affiliated with,
 endorsed by, or connected to the owners of Adventure Island 3. All
 trademarks belong to their respective owners.
 
-Egg Island Tri's own code is licensed under the GNU GPL version 3
+Egg Island Tri, Copyright (C) 2026 DavLink.
+Egg Island Tri's own code is licensed under the GNU GPL version 3 or later
 (LICENSE.txt). SDL2 is included under the zlib license (SDL2-LICENSE.txt).

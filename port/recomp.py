@@ -1,3 +1,5 @@
+# Egg Island Tri - Copyright (C) 2026 DavLink
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Static recompiler: 6502 code of the user's ROM -> C (gen/recomp.c + gen/recomp_bank*.c, never committed).
 
 Usage: python -I recomp.py ROM [OUT.c]

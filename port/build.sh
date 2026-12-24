@@ -1,4 +1,6 @@
 #!/bin/sh
+# Egg Island Tri - Copyright (C) 2026 DavLink
+# SPDX-License-Identifier: GPL-3.0-or-later
 # Egg Island Tri: builds with zig cc and regenerates gen/ from the ROM (recomp.py).
 #   sh port/build.sh [ROM]      (default: the first .nes in the repository root)
 #  egg_tri.exe          SDL2 front end (launcher, gamepad, pause menu, rewind), recompiled core; needs SDL2.dll next to it

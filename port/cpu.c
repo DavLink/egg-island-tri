@@ -1,3 +1,5 @@
+/* Egg Island Tri - Copyright (C) 2026 DavLink
+ * SPDX-License-Identifier: GPL-3.0-or-later */
 /* 6502 interpreter (official opcodes) - the reference CPU for the port. */
 #include "nes.h"
 #include <stdio.h>

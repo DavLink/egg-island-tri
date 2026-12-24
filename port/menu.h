@@ -1,3 +1,5 @@
+/* Egg Island Tri - Copyright (C) 2026 DavLink
+ * SPDX-License-Identifier: GPL-3.0-or-later */
 /* Launcher and pause menu of the SDL front end: a glass UI drawn with SDL_Renderer (adapted from Egg Island).
  * Immediate mode: menu_event() collects input, menu_draw() draws the whole menu and returns what was clicked. */
 #ifndef MENU_H

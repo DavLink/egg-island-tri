@@ -1,3 +1,5 @@
+/* Egg Island Tri - Copyright (C) 2026 DavLink
+ * SPDX-License-Identifier: GPL-3.0-or-later */
 #ifndef REWIND_H
 #define REWIND_H
 #include "nes.h"

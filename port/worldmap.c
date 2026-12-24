@@ -1,3 +1,5 @@
+/* Egg Island Tri - Copyright (C) 2026 DavLink
+ * SPDX-License-Identifier: GPL-3.0-or-later */
 /* Egg Island Tri - the world map (see worldmap.h).
  *
  * The world is put together once from the user's ROM: the island maps are zones $58-$5F, decoded as the game does

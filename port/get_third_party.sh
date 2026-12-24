@@ -1,4 +1,6 @@
 #!/bin/sh
+# Egg Island Tri - Copyright (C) 2026 DavLink
+# SPDX-License-Identifier: GPL-3.0-or-later
 # Downloads what the build needs and the repository doesn't include, into port/third_party/ (never committed):
 #   SDL2 2.32.10 for MinGW (Windows builds), stb_image.h + stb_truetype.h, Noto Sans + DejaVu Sans and their licenses
 #   (the Linux launcher embeds them).

@@ -1,6 +1,8 @@
+# Egg Island Tri - Copyright (C) 2026 DavLink
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Copy the publishable part of Egg Island Tri to the public repository (github.com/DavLink/egg-island-tri).
 
-Usage: python -I port/export_public.py [DEST]      (default: ../egg-island-tri next to this repository)
+Usage: python -I port/export_public.py [DEST]      (default: egg-island-tri/ inside this repository, ignored by it)
 
 Copied: the runtime, the recompiler and the two tools it imports, the widescreen patches and hooks, the front ends,
 the updater, the test runner, the build scripts, the launcher pictures (our own art) and, from port/public/, the
@@ -33,7 +35,7 @@ def check(path):
         sys.exit("refusing %s: looks like ROM data" % path)
 
 def main():
-    dest = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "..", "egg-island-tri"))
+    dest = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "egg-island-tri"))
     pairs = [(os.path.join(HERE, f), os.path.join("port", f)) for f in PORT_FILES]
     pairs += [(os.path.join(ROOT, "tools", f), os.path.join("tools", f)) for f in TOOL_FILES]
     pairs += [(os.path.join(ROOT, s), d) for s, d in TOP]

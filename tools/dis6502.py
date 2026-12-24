@@ -1,3 +1,5 @@
+# Egg Island Tri - Copyright (C) 2026 DavLink
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Minimal recursive-descent 6502 disassembler for an MMC3 iNES ROM.
 Usage: python -I dis6502.py ROM BANK BASE [entry ...]
   BANK  = 8KB PRG bank index (0-15)

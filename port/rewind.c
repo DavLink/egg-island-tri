@@ -1,3 +1,5 @@
+/* Egg Island Tri - Copyright (C) 2026 DavLink
+ * SPDX-License-Identifier: GPL-3.0-or-later */
 /* Rewind: a ring of machine snapshots, one per played frame, popped while the rewind key is held.
  * A snapshot is the emulated machine plus the widescreen state (nes_snapshot); the picture is not kept,
  * the front end redraws it by running one frame from the restored state. */

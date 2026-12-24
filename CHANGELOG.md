@@ -2,6 +2,11 @@
 
 Egg Island Tri, the PC port of Adventure Island 3 (NES). Newest first.
 
+## Unreleased
+
+- **About:** the copyright line, and on Linux the Noto Sans and DejaVu Sans fonts the launcher uses.
+- **License:** GPL-3.0-or-later, stated in every source file (SPDX header), the READMEs and the release readmes.
+
 ## 1.0.0 (2026-12-23)
 
 First public release.

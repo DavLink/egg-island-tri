@@ -1,3 +1,5 @@
+/* Egg Island Tri - Copyright (C) 2026 DavLink
+ * SPDX-License-Identifier: GPL-3.0-or-later */
 /* Widescreen hooks (port code). recomp.py and gen/ws_table.c insert calls to these at the game addresses listed in
  * ws_patches.txt, so that the game spawns, keeps and moves objects across the wider view. Nothing here contains or
  * reimplements game code: a hook looks at RAM and returns 0 (run the game's code as is) or the address to go on at.

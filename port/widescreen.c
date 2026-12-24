@@ -1,3 +1,5 @@
+/* Egg Island Tri - Copyright (C) 2026 DavLink
+ * SPDX-License-Identifier: GPL-3.0-or-later */
 /* Widescreen (port option, off by default): a picture of up to 470x240 (426x240 is 16:9) instead
  * of 256x240.
  *

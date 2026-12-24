@@ -107,6 +107,13 @@ If something behaves differently from the original, please open an issue.
 
 ## Credits
 
-Egg Island Tri by **DavLink**. If you enjoy it, you can support it on [Ko-fi](https://ko-fi.com/davlink).
+Egg Island Tri — Copyright (C) 2026 **DavLink**. If you enjoy it, you can support it on [Ko-fi](https://ko-fi.com/davlink).
 
-*Adventure Island 3* was made by Hudson Soft (1992). Egg Island Tri is an unofficial fan project, not affiliated with or endorsed by the rights holders; all trademarks belong to their owners. Its own code is licensed under the GNU GPL version 3 ([LICENSE](LICENSE)); SDL2 is used under the zlib license.
+*Adventure Island 3* was made by Hudson Soft (1992). Egg Island Tri is an unofficial fan project, not affiliated with or endorsed by the rights holders; all trademarks belong to their owners.
+
+## License
+
+Egg Island Tri's own code is licensed under the **GNU GPL version 3 or later** ([LICENSE](LICENSE)). It grants no rights to *Adventure Island 3* or any part of it. It uses:
+- [SDL2](https://www.libsdl.org/) (zlib license)
+- [stb_image and stb_truetype](https://github.com/nothings/stb) (public domain / MIT)
+- [Noto Sans](https://fonts.google.com/noto/specimen/Noto+Sans) (SIL Open Font License 1.1) and [DejaVu Sans](https://dejavu-fonts.github.io/) (free license), built into the Linux version

@@ -1,3 +1,5 @@
+/* Egg Island Tri - Copyright (C) 2026 DavLink
+ * SPDX-License-Identifier: GPL-3.0-or-later */
 /* Self-update from the GitHub releases of DavLink/egg-island-tri.
  *
  * No libraries: it runs the system's curl and tar as child processes (Windows 10 1803+ ships curl.exe and

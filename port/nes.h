@@ -1,3 +1,5 @@
+/* Egg Island Tri - Copyright (C) 2026 DavLink
+ * SPDX-License-Identifier: GPL-3.0-or-later */
 /* Egg Island Tri - NES hardware runtime: the machine state and the interfaces between its parts.
  *
  *   cpu.c         6502 interpreter (the reference CPU; the recompiled code falls back to it)

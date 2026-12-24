@@ -1,3 +1,5 @@
+/* Egg Island Tri - Copyright (C) 2026 DavLink
+ * SPDX-License-Identifier: GPL-3.0-or-later */
 /* NES APU (pulse 1/2, triangle, noise; the game never uses the DMC channel). */
 #ifndef APU_H
 #define APU_H

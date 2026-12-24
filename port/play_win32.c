@@ -1,3 +1,5 @@
+/* Egg Island Tri - Copyright (C) 2026 DavLink
+ * SPDX-License-Identifier: GPL-3.0-or-later */
 /* Windows front end: window (GDI), keyboard, audio (waveOut), 60.0988 Hz pacing. No dependencies.
  *
  *   egg_tri_win32.exe [ROM]   minimal front end (the full one is egg_tri.exe, SDL). Without a ROM argument it

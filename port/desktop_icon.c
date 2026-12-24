@@ -1,3 +1,5 @@
+/* Egg Island Tri - Copyright (C) 2026 DavLink
+ * SPDX-License-Identifier: GPL-3.0-or-later */
 /* The egg icon on a Linux desktop. A Linux program can't carry an icon inside, the desktop gets it from files of
  * the user (no root needed), all written here:
  *   <data>/icons/hicolor/256x256/apps/egg-island-tri.png   the picture (embedded in the program)

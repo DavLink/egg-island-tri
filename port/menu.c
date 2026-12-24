@@ -1,3 +1,5 @@
+/* Egg Island Tri - Copyright (C) 2026 DavLink
+ * SPDX-License-Identifier: GPL-3.0-or-later */
 /* Launcher and pause menu of the SDL front end (see menu.h). Adapted from Egg Island's launcher.
  *
  * The layout is designed at 960x640 "design pixels" and scaled to fit the window. Shapes are drawn with
@@ -551,7 +553,8 @@ static const char *const tr_es2[][2] = {
     { "The NES shows only 8 sprites per line and makes the rest flicker. This draws them all. Its hotkey switches it while playing. Widescreen always uses it.", "La NES solo muestra 8 sprites por l\xC3\xAD" "nea y hace parpadear el resto. Esto los dibuja todos. Su atajo lo cambia durante el juego. El modo widescreen siempre lo usa." },
     { "A PC port of Adventure Island 3 by DavLink.", "Un port para PC de Adventure Island 3, por DavLink." },
     { "Adventure Island 3 was made by Hudson Soft in 1992. Egg Island Tri contains no game code or data: it plays your own copy of the ROM.", "Adventure Island 3 lo hizo Hudson Soft en 1992. Egg Island Tri no contiene c\xC3\xB3" "digo ni datos del juego: usa tu propia copia de la ROM." },
-    { "Egg Island Tri is free software under the GPL-3.0 license. It uses SDL2 (zlib license).", "Egg Island Tri es software libre bajo la licencia GPL-3.0. Usa SDL2 (licencia zlib)." },
+    { "Copyright Â© 2026 DavLink. Egg Island Tri is free software under the GPL-3.0 license. It uses SDL2 (zlib license).", "Copyright Â© 2026 DavLink. Egg Island Tri es software libre bajo la licencia GPL-3.0. Usa SDL2 (licencia zlib)." },
+    { "Copyright Â© 2026 DavLink. Egg Island Tri is free software under the GPL-3.0 license. It uses SDL2 (zlib license) and the Noto Sans and DejaVu Sans fonts.", "Copyright Â© 2026 DavLink. Egg Island Tri es software libre bajo la licencia GPL-3.0. Usa SDL2 (licencia zlib) y las fuentes Noto Sans y DejaVu Sans." },
     { "Also by DavLink", "TambiÃ©" "n de DavLink" },
     { "Egg Island: the PC port of Adventure Island II, with widescreen and the same launcher.", "Egg Island: el port para PC de Adventure Island II, con widescreen y el mismo launcher." },
     { "The NES shows only 8 sprites per line and makes the rest flicker. This draws them all.", "La NES solo muestra 8 sprites por l\xC3\xAD" "nea y hace parpadear el resto. Esto los dibuja todos." },
@@ -1607,7 +1610,11 @@ static MenuAction tab_about(MenuModel *m) {
     y += paragraph(CX, y, CW, 13, C_BODY, "Adventure Island 3 was made by Hudson Soft in 1992. Egg Island Tri contains "
                    "no game code or data: it plays your own copy of the ROM.", 21) + 14;
     section(&y, "Software");
-    y += paragraph(CX, y, CW, 13, C_BODY, "Egg Island Tri is free software under the GPL-3.0 license. It uses SDL2 (zlib license).", 21) + 14;
+#ifdef EGG_FONTS
+    y += paragraph(CX, y, CW, 13, C_BODY, "Copyright Â© 2026 DavLink. Egg Island Tri is free software under the GPL-3.0 license. It uses SDL2 (zlib license) and the Noto Sans and DejaVu Sans fonts.", 21) + 14;
+#else
+    y += paragraph(CX, y, CW, 13, C_BODY, "Copyright Â© 2026 DavLink. Egg Island Tri is free software under the GPL-3.0 license. It uses SDL2 (zlib license).", 21) + 14;
+#endif
     section(&y, "Also by DavLink");
     y += paragraph(CX, y, CW, 13, C_BODY, "Egg Island: the PC port of Adventure Island II, with widescreen and the same launcher.", 21) + 6;
     {

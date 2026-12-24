@@ -1,3 +1,5 @@
+/* Egg Island Tri - Copyright (C) 2026 DavLink
+ * SPDX-License-Identifier: GPL-3.0-or-later */
 /* Glue between the recompiled core (gen/) and the runtime. */
 #include "nes.h"
 void recomp_exec(NES *n, uint64_t until);

@@ -1,3 +1,5 @@
+/* Egg Island Tri - Copyright (C) 2026 DavLink
+ * SPDX-License-Identifier: GPL-3.0-or-later */
 /* Egg Island Tri - SDL2 front end: launcher and pause menu (menu.c), keyboard + gamepad, remappable keys, audio,
  * save states, rewind.
  *

@@ -1,3 +1,5 @@
+/* Egg Island Tri - Copyright (C) 2026 DavLink
+ * SPDX-License-Identifier: GPL-3.0-or-later */
 /* 6502 flag/ALU helpers shared by the interpreter (cpu.c) and the recompiled code (gen/recomp.c),
  * so both have exactly the same semantics. */
 #ifndef CPU_OPS_H

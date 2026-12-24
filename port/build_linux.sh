@@ -1,4 +1,6 @@
 #!/bin/sh
+# Egg Island Tri - Copyright (C) 2026 DavLink
+# SPDX-License-Identifier: GPL-3.0-or-later
 # Egg Island Tri: Linux build (x86_64, glibc 2.27 or newer), SDL2 linked statically.
 #   sh port/build_linux.sh [ROM]      (default: the first .nes in the repository root)
 # Regenerates gen/ from the ROM on this machine and compiles in the container of linux/Dockerfile.

@@ -1,3 +1,5 @@
+/* Egg Island Tri - Copyright (C) 2026 DavLink
+ * SPDX-License-Identifier: GPL-3.0-or-later */
 /* NES hardware for the port: bus, MMC3 (mapper 4), PPU (scanline renderer), controllers.
  * Accuracy target: scroll splits via sprite-0 hit / MMC3 IRQ, MMC3 banking. */
 #include "nes.h"

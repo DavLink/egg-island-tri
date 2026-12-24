@@ -7,6 +7,10 @@
 
 **A PC port of the NES game *Adventure Island 3*.** It plays exactly like the original and adds widescreen, a launcher with settings, save states, rewind, gamepad support and optional enhancements, such as the whole world map.
 
+<p align="center">
+  <a href="https://youtu.be/mnk7VuBR3G4"><img src="https://img.youtube.com/vi/mnk7VuBR3G4/maxresdefault.jpg" width="640" alt="Egg Island Tri trailer"></a>
+</p>
+
 > **No game data is included.** This repository and the downloads contain no ROM, graphics, music, levels or game code. You need your own legally obtained *Adventure Island 3* (NES, USA) ROM.
 
 ## Status

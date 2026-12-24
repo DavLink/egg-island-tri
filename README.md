@@ -96,6 +96,15 @@ The releases run the game's code from your ROM on the included 6502 interpreter.
 
 **[Egg Island](https://github.com/DavLink/egg-island)**: the PC port of *Adventure Island II*, with the same launcher and widescreen.
 
+## AI disclosure
+
+Egg Island Tri was made with the help of AI tools (Claude and Opencode) and builds on existing NES porting tools.
+
+I played the whole game, start to finish, with keyboard and gamepad. The two cores (recompiled code and the
+reference 6502 interpreter) are also compared frame by frame, and a test bot plays through all 8 islands to the ending.
+
+If something behaves differently from the original, please open an issue.
+
 ## Credits
 
 Egg Island Tri by **DavLink**. If you enjoy it, you can support it on [Ko-fi](https://ko-fi.com/davlink).

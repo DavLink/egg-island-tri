@@ -22,7 +22,7 @@ PORT_FILES = ["apu.c", "apu.h", "cpu.c", "cpu_ops.h", "nes.c", "nes.h", "recomp.
               "assets/background.png", "assets/egg.png", "assets/wordmark.png", "assets/icon.png", "assets/egg.ico"]
 TOOL_FILES = ["dis6502.py", "entry_plan.py", "extra_entries.txt"]
 TOP = [("port/public/README.md", "README.md"), ("port/public/gitignore", ".gitignore"), ("CHANGELOG.md", "CHANGELOG.md"),
-       ("port/LICENSE", "LICENSE"), ("port/public/linux-release.yml", ".github/workflows/linux-release.yml")]
+       ("port/LICENSE", "LICENSE"), ("port/public/recomp.json", ".recomp.json"), ("port/public/linux-release.yml", ".github/workflows/linux-release.yml")]
 MAX_SIZE, MAX_ASSET = 200 * 1024, 1024 * 1024
 
 def check(path):

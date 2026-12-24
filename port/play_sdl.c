@@ -167,7 +167,6 @@ static void parse_setting(const char *k, const char *v) {
     else if (!SDL_strcasecmp(k, "fix_scroll_glitches")) set.fix_scroll = n != 0;
     else if (!SDL_strcasecmp(k, "world_map")) set.world_map = n != 0;
     else if (!SDL_strcasecmp(k, "max_lives")) set.max_lives = n != 0;
-    else if (!SDL_strcasecmp(k, "title_after_ending")) set.title_after_ending = n != 0;
     else if (!SDL_strcasecmp(k, "vsync")) set.vsync = n != 0;
     else if (!SDL_strcasecmp(k, "sound")) set.sound = n != 0;
     else if (!SDL_strcasecmp(k, "volume")) set.volume = clamp(n, 0, 100);
@@ -206,9 +205,9 @@ static void save_config(void) {
         if (HK_HAS_PAD(i)) fprintf(f, "pad_%s=%s\n", hk_names[i], b ? b : "none");
     }
     fprintf(f, "scale=%d\nfullscreen=%d\nfilter=%s\nvsync=%d\nsound=%d\nvolume=%d\nsprite_flicker=%d\n"
-               "rewind=%d\nshow_fps=%d\nlanguage=%s\nwidescreen=%s\nwidescreen_hotkey=%s\nfix_scroll_glitches=%d\nworld_map=%d\nmax_lives=%d\ntitle_after_ending=%d\n", set.scale, set.fullscreen, filter_names[set.filter], set.vsync,
+               "rewind=%d\nshow_fps=%d\nlanguage=%s\nwidescreen=%s\nwidescreen_hotkey=%s\nfix_scroll_glitches=%d\nworld_map=%d\nmax_lives=%d\n", set.scale, set.fullscreen, filter_names[set.filter], set.vsync,
             set.sound, set.volume, set.flicker, set.rewind, set.show_fps, set.lang ? "es" : "en", wide_names[set.widescreen],
-            wide_names[set.last_wide], set.fix_scroll, set.world_map, set.max_lives, set.title_after_ending);
+            wide_names[set.last_wide], set.fix_scroll, set.world_map, set.max_lives);
     fclose(f);
 }
 
@@ -272,7 +271,6 @@ static void apply_settings(void) {
     ws_set_fix(&nes, set.widescreen || set.fix_scroll);
     worldmap_on = set.world_map;
     opt_max_lives = set.max_lives;
-    opt_title_after_ending = set.title_after_ending;
     apply_rewind();
     if (set.fullscreen != o.fullscreen) SDL_SetWindowFullscreen(win, set.fullscreen ? SDL_WINDOW_FULLSCREEN_DESKTOP : 0);
     if (!set.fullscreen && (set.scale != o.scale || set.fullscreen != o.fullscreen || set.widescreen != o.widescreen)) size_window();
@@ -612,7 +610,6 @@ int main(int argc, char **argv) {
     ws_set_fix(&nes, set.widescreen || set.fix_scroll);
     worldmap_on = set.world_map;
     opt_max_lives = set.max_lives;
-    opt_title_after_ending = set.title_after_ending;
     apply_rewind();
     applied = set;
 

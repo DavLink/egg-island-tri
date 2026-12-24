@@ -10,9 +10,6 @@
 # Enhancement "start with the most lives": new game / continue sets lives $0394 (LDA #$03 at bank A $A0CF) -> 99 (BCD)
 optimm A A0CF opt_max_lives ? 0x99 : 0x03
 
-# enhancement "back to the title with Start": end of the credits (ending substate $12, bank A $A9E5) -> the game's RESET code
-optjump A A9E5 ws_EndingStart
-
 optjump F E8C4 ws_DrawObject                     # sprite builder: record objects, in widescreen skip the ones far outside
 
 # the CHR bank R4 each object was made for

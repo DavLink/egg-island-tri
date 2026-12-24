@@ -30,7 +30,6 @@
  *   WIDE=1       widescreen: OUT.ppm and SHOTS also as _wide.ppm (426x240; WS=n: n more pixels on each side, 8-107); at the end prints how much of the NES
  *                picture the map lookup reproduces (WIDE=2: by zone, column and line)
  *   TRACE_IRQ=1  prints every change of $5D/$5F (IRQ latch and phase)
- *   MAX_LIVES=1, TITLE_AFTER_ENDING=1  enhancements: start with 99 lives; Start on the last screen of the ending -> title
  *   FBDUMP=f     (recompiled core only) dumps "bank pc count" of what fell back to the interpreter → tools/fb_to_entries.py */
 #include "nes.h"
 #include <stdio.h>
@@ -278,7 +277,6 @@ int main(int c, char **v) {
     int bot = getenv("BOT") ? atoi(getenv("BOT")) : 0, hash = getenv("HASH") != NULL;
     cheat = getenv("CHEAT") ? atoi(getenv("CHEAT")) : 0;   /* 1 = invincible, 2 = float, 3 = both */
     opt_max_lives = getenv("MAX_LIVES") != NULL;   /* enhancement: start with 99 lives */
-    opt_title_after_ending = getenv("TITLE_AFTER_ENDING") != NULL;   /* enhancement: Start after the credits -> title */
     if (bot == 2) { snap_sz = nes_snapshot_size(); ring = malloc(snap_sz * RING); if (!ring) return 1; }
     long shots = getenv("SHOTS") ? atol(getenv("SHOTS")) : 0;
     long frames = atol(v[2]);

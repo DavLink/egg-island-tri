@@ -2,9 +2,8 @@
 
 Egg Island Tri, the PC port of Adventure Island 3 (NES). Newest first.
 
-## Unreleased
+## 1.0.1 (2026-12-24)
 
-- **Back to the title with Start:** a new option in the Enhancements tab, under Ending (off by default, saved as `title_after_ending=0` or `1`). On the final screen of the ending ("PRESENTED BY HUDSON SOFT"), where the game used to stay for good, Start goes back to the title, as if the console had been reset. SDL2 program only; works with both cores, with or without widescreen (`optjump A A9E5`; `TITLE_AFTER_ENDING=1` in the headless runners).
 - **Widescreen fix:** going from the last area of an island to the boss, the wide picture turned into the narrow one before the level had faded out.
 - **Widescreen fix:** the game could freeze when an object tried to create another one while all 12 object slots were busy, which the wider view makes far more likely (island 4, coming out of the water by a bubble maker). This is a bug of the original game: it then repeats the attempt forever. The object now tries again in the next frame.
 - **Widescreen fix:** enemies could be drawn with the graphics of another part of the level (a sea urchin with the turtle's, in island 4) after widescreen was switched on or the window was resized with the automatic width, which forgot the graphics each object was made for. A second, rarer mix-up between an object far outside the picture and the next one drawn is fixed too.

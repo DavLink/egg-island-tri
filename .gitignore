@@ -1,0 +1,16 @@
+# Game data: never commit the ROM or anything generated from it
+*.nes
+*.state
+port/gen/
+port/dist/
+port/linux/out/
+# Binaries and downloaded third-party code (sh port/get_third_party.sh)
+*.exe
+*.dll
+*.pdb
+*.o
+port/third_party/
+port/egg_tri.ini
+port/egg_tri.cfg
+__pycache__/
+*.pyc

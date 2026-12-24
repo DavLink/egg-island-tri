@@ -1,0 +1,53 @@
+# Widescreen patches by game address (addresses only, no game data; every one checked in the Tri ROM's disassembly).
+# recomp.py puts them in the recompiled code and in gen/ws_table.c, which the interpreter reads.
+#   hook   BANK ADDR function      observer (both modes; must not change machine state)
+#   wshook BANK ADDR function      widescreen only: may adjust state, then the game's code runs
+#   wsjump BANK ADDR function      widescreen only: returns 0 or the game address to continue at
+#   imm    BANK ADDR C-expression  replaces the immediate operand; must give the original one with widescreen off
+#   optimm BANK ADDR C-expression  the same for a gameplay option (any picture); gives the original one when off
+# The functions are in ws_hooks.c.
+
+# Enhancement "start with the most lives": new game / continue sets lives $0394 (LDA #$03 at bank A $A0CF) -> 99 (BCD)
+optimm A A0CF opt_max_lives ? 0x99 : 0x03
+
+optjump F E8C4 ws_DrawObject                     # sprite builder: record objects, in widescreen skip the ones far outside
+
+# the CHR bank R4 each object was made for
+hook   E DA10 ws_Spawned                         # from the spawn list, X = slot
+hook   C B367 ws_SpawnedBy                       # by a script, X = slot, $50 = the parent's
+wshook E D9A7 ws_BankChange                      # change list: also after the last spawn
+
+# camera follow in zones that only scroll right: further on, 160 of 384 pixels (LDA #$60)
+imm    D A36D ws_follow_x(n)
+
+# finish line of a level: by the player's place on the last screen, not by his screen X
+wshook E CBF0 ws_FinishX
+wshook E CF49 ws_FinishX
+wshook E CF55 ws_FinishX
+wshook E CF5F ws_FinishX
+
+# spawn list of horizontal zones ($D9DF): column 32 px beyond the right edge of the view (ADC #$20 / ADC #$01)
+imm    E D9E5 0x20 + ws_ext_right(n)
+imm    E D9EB (0x120 + ws_ext_right(n)) >> 8
+
+# despawn in horizontal zones ($AB98): 32 px left of the view (SBC #$20), 40 px right of it (ADC #$28)
+imm    B ABA8 0x20 + ws_ext_left(n)
+imm    B ABCB 0x28 + ws_ext_right(n)
+
+# player weapons: range up to the edges of the view
+wsjump D B46D ws_Weapon1
+wsjump D B4DF ws_Weapon2
+wsjump D B58B ws_Weapon3
+wsjump D B66A ws_Weapon4
+wsjump D B699 ws_Weapon5
+
+# scripts that wait until the object is off screen
+wsjump C A3E1 ws_WaitOffLeft
+wsjump C AB15 ws_WaitOff
+
+# distance and direction between two objects ($C015 -> $D32B): its table covers 256 px
+wshook E D35D ws_Distance
+
+# script op $4B ($A466): an object that comes in at the right edge, camera + $F0 (ADC #$F0 / ADC #$00)
+imm    C A470 0xF0 + ws_ext_right(n)
+imm    C A477 (0xF0 + ws_ext_right(n)) >> 8

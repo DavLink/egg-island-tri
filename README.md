@@ -1,57 +1,103 @@
-# Egg Island Tri
+<p align="center">
+  <img src="port/assets/egg.png" height="64" alt="">&nbsp;&nbsp;<img src="port/assets/wordmark.png" height="52" alt="Egg Island Tri">
+</p>
+<p align="center">
+  <a href="https://github.com/DavLink/egg-island-tri/releases/latest"><img src="https://img.shields.io/github/v/release/DavLink/egg-island-tri?label=version&color=dcfce7&labelColor=166534" alt="Latest version"></a>
+</p>
 
-A PC port of **Adventure Island 3** (NES, Hudson Soft, 1992) for Windows and Linux: widescreen (16:9 or as wide as the
-window), a launcher with every setting, gamepad support, save states, rewind, fast forward and optional enhancements.
+**A PC port of the NES game *Adventure Island 3*.** It plays exactly like the original and adds widescreen, a launcher with settings, save states, rewind, gamepad support and optional enhancements, such as the whole world map.
 
-**No game code or data is included.** You need your own dump of the cartridge (Adventure Island 3, NES, USA): the
-program checks it by the CRC32 of its PRG data (`06B0556C`) and runs the game's code from it.
-This is an unofficial fan project, not affiliated with or endorsed by the rights holders.
+> **No game data is included.** This repository and the downloads contain no ROM, graphics, music, levels or game code. You need your own legally obtained *Adventure Island 3* (NES, USA) ROM.
 
-## Download
-Get the latest version from [Releases](https://github.com/DavLink/egg-island-tri/releases/latest):
-- **Windows:** `EggIslandTri-X.Y.Z-windows-x64.zip`. Unzip it anywhere and start `EggIslandTri.exe`.
-- **Linux:** `EggIslandTri-X.Y.Z-linux-x64.tar.gz` (x86-64, glibc 2.27 or newer). Extract it and start `./EggIslandTri`.
+## Status
 
-The first time, choose your ROM in the launcher (or drop the `.nes` on the window). **Search updates** in the launcher
-installs new versions when you want.
+**Playable from start to finish:** all 8 islands, every boss and the ending, in the original 4:3 view and in widescreen.
+
+## Download and play
+
+1. Download `EggIslandTri-<version>-windows-x64.zip` from [Releases](../../releases/latest) and unzip it anywhere.
+2. Start **`EggIslandTri.exe`**.
+3. The first time, choose your ROM, or drop it on the window. It's remembered in `egg_tri.ini`.
+4. Press **Play**. **Esc** pauses and opens the menu.
+
+`EggIslandTri-NoMenu.exe` is a single-file alternative: no launcher, no gamepad, no other files needed.
+
+### Linux
+
+Download `EggIslandTri-<version>-linux-x64.tar.gz`, extract it and run `./EggIslandTri`. SDL2 is built in; it runs on any 64-bit x86 distro with glibc 2.27 or newer (Ubuntu 18.04 / Debian 10 / Fedora 28 and later), on X11 or Wayland.
+
+- Choose the ROM with **Choose…** (needs `zenity` or `kdialog`), by dropping it on the window, or with `./EggIslandTri path/to/rom.nes`.
+- **General > Add icon to desktop** puts a shortcut with the egg icon on your desktop and in the applications menu.
 
 ## Features
-- **Widescreen:** 16:9 (426x240), or Auto, which follows the shape of the window. The extra columns are the real level;
-  enemies appear and react at the NES's distances. Off, the game runs exactly as on the console.
-- **Launcher and pause menu:** window size, pixel scaling (sharp, sharp fill, smooth, stretch), VSync, sound, FPS counter,
-  rewind, remappable keys and gamepad hotkeys, English and Spanish.
-- **Enhancements** (all off by default): the whole world map (the 8 islands joined into one, Start looks around it);
-  start with 99 lives.
-- **Fixes:** no sprite flicker, no half-drawn tiles at the picture's edges while scrolling.
 
-## Controls (defaults)
-W A S D or the arrows move · L jump (A) · K attack (B) · Enter Start · Right Shift Select · Esc pause menu ·
-F5 / F9 save / load state · F2 reset · F6 FPS · F7 sprite limit · F8 widescreen · F11 fullscreen ·
-Backspace (hold) rewind · Tab (hold) fast forward.
-Gamepad: D-pad or stick, A/B jump, X/Y attack, Start, Back = Select, LB rewind, RB save state, R3 load state.
+- **Faithful.** With the extras off, the game runs exactly as on the console.
+- **Widescreen (F8): 16:9 (426×240) or Auto.** The extra columns are the real level, drawn from the game's own map. Auto follows the shape of the window, so a maximized window or a fullscreen has no bars. Enemies still wait for you at the NES's distance, and each one keeps its own graphics. Boss rooms keep the original width.
+- **The whole world map** (optional). The 8 island maps join into one world: the neighbouring coasts are visible, and Start lets you look around it.
+- **Launcher and pause menu.** All the settings in one place; they apply immediately and are saved. English and Spanish.
+- **Save states.** F5 saves, F9 loads (RB / R3 on a gamepad).
+- **Rewind.** Hold Backspace, or LB on a gamepad, to go back up to 20 seconds.
+- **Fast forward.** Hold Tab.
+- **No sprite flicker** and **no scroll glitches** at the picture's edges (each can be turned off).
+- **Sharp pixels at any size:** pixel scaling sharp (integer), sharp (fill), smooth or stretch.
+- **Gamepad and key remapping.**
+- **Updates from the launcher.**
+
+## Settings
+
+The launcher and the Esc menu have the same tabs:
+
+| Tab | What's there |
+|---|---|
+| **General** | Widescreen (off / 16:9 / Auto), window size, pixel scaling, VSync, sound, volume, FPS counter, rewind |
+| **Enhancements** | Optional changes, all off by default. **Whole world map:** the islands as one world; Start on the map looks around it. **Start with 99 lives:** on a new game and after a game over. |
+| **Controls** | Remap the NES buttons and every hotkey, on the keyboard and the gamepad |
+| **Fixes** | **No sprite flicker** (no 8-sprites-per-line limit) and **No scroll glitches** (complete tiles at the edges while scrolling). Always on in widescreen. |
+| **About** | Credits, licenses and the Ko-fi link |
+
+**Search updates** in the launcher checks the latest GitHub release, asks, then downloads and installs it (settings and save states are kept) and offers a restart.
+
+Settings are saved in `egg_tri.cfg`, next to the program.
+
+## Controls
+
+| Key | Action |
+|---|---|
+| W A S D / arrows | D-pad (the arrows always work) |
+| L | A (jump) |
+| K | B (attack) |
+| Enter | Start |
+| Right Shift | Select |
+| F5 / F9 | Save / load state |
+| Backspace (hold) | Rewind |
+| Tab (hold) | Fast forward |
+| F8 | Widescreen on/off |
+| F6 | FPS counter |
+| F7 | Sprite flicker on/off |
+| F11 | Fullscreen |
+| F2 | Reset |
+| Esc | Pause menu |
+
+**Gamepad:** D-pad or left stick, A/B jump, X/Y attack, Start, Back = Select. LB rewind, RB save state, R3 load state. Guide, or Back + Start, pauses.
 
 ## Building from source
-Requirements: Python 3, `curl` and `tar`; [zig](https://ziglang.org/) 0.17 for Windows; Docker for Linux.
+
+Python 3, `curl` and `tar`; [zig](https://ziglang.org/) 0.17 for Windows, Docker for Linux. No ROM is needed for the release builds:
 
 ```
-sh port/get_third_party.sh            # SDL2, stb and fonts into port/third_party/
-sh port/build.sh --release 1.0.0      # Windows release: port/dist/EggIslandTri-1.0.0-windows-x64.zip (no ROM needed)
+sh port/get_third_party.sh
+sh port/build.sh --release 1.0.0
 sh port/build_linux.sh --release 1.0.0
 ```
 
-The releases run the game on the included 6502 interpreter. `sh port/build.sh path/to/your.nes` also builds the
-development programs, which recompile the ROM's code to C on your machine (`port/recomp.py` → `port/gen/`): that code
-is generated from the game, so keep it to yourself.
-
-## Layout
-- `port/`: runtime (`cpu.c`, `nes.c`, `apu.c`), widescreen (`widescreen.c`, `ws_hooks.c`, `ws_patches.txt`), front ends
-  (`play_sdl.c` + `menu.c`, `play_win32.c`), world map (`worldmap.c`), updater (`update.c`), static recompiler
-  (`recomp.py`), test runner (`headless.c`).
-- `tools/`: the 6502 disassembler and entry points the recompiler uses.
+The releases run the game's code from your ROM on the included 6502 interpreter.
 
 ## See also
-[Egg Island](https://github.com/DavLink/egg-island): the PC port of Adventure Island II, by the same author.
 
-## Credits and license
-Egg Island Tri by DavLink · Support: [ko-fi.com/davlink](https://ko-fi.com/davlink).
-Licensed under the GNU GPL version 3 (`LICENSE`). Adventure Island 3 © Hudson Soft; all trademarks belong to their owners.
+**[Egg Island](https://github.com/DavLink/egg-island)**: the PC port of *Adventure Island II*, with the same launcher and widescreen.
+
+## Credits
+
+Egg Island Tri by **DavLink**. If you enjoy it, you can support it on [Ko-fi](https://ko-fi.com/davlink).
+
+*Adventure Island 3* was made by Hudson Soft (1992). Egg Island Tri is an unofficial fan project, not affiliated with or endorsed by the rights holders; all trademarks belong to their owners. Its own code is licensed under the GNU GPL version 3 ([LICENSE](LICENSE)); SDL2 is used under the zlib license.
